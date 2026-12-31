@@ -360,4 +360,25 @@ default:button('▶ Новая песенка',()=>{const m=pick(melodies,g[4]),
 }}
 $('kidsStop').onclick=()=>{cancel();$f('Отдыхаем.')};$('kidsNext').onclick=()=>{game=(game+1)%games.length;render()};$('kidsReset').onclick=()=>{stars.clear();last={};game=0;render()};root.onchange=cancel;$('kidsPlan').onclick=()=>{$('planText').value+='\n\nМузыкальная сказка: '+games[game][1]+' — '+games[game][2]+'. '+games[game][3];location.hash='plan'};for(const id of ['practicePlay','vocalScale','startMetro','voiceRef','voiceStart','stopSound','pianoKeys'])$(id)?.addEventListener('click',()=>{if(playing||busy)cancel()},true);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});window.addEventListener('pagehide',cancel);render();
 })();
+</script><script>
+(function(){
+const ID='G-0XNBV3NMZQ',key='vl-analytics-consent-v1',sections=new Set(['plan','ideas','method','studio','kids','practice','voice','coach','library','students','save']);
+let allowed=false,loaded=false,last='';
+const panel=document.createElement('aside');panel.setAttribute('aria-label','Настройки статистики');panel.style.cssText='max-width:1120px;margin:16px auto;padding:16px;border:1px solid #aab8bf;border-radius:12px;background:var(--a-bg,#fff);color:var(--a-fg,#173a51)';
+const msg=document.createElement('p');msg.textContent='VoiceLab использует необязательную статистику Google Analytics для улучшения сайта. При согласии Google получает технические данные посещения и обезличенные события использования разделов. Имена, оценки, содержимое журнала и звук микрофона не отправляются кодом аналитики.';
+panel.append(msg);
+const yes=document.createElement('button'),no=document.createElement('button'),status=document.createElement('p');yes.type=no.type='button';yes.textContent='Разрешить статистику';no.textContent='Отказаться от статистики';status.setAttribute('aria-live','polite');panel.append(yes,document.createTextNode(' '),no,status);document.body.append(panel);
+function section(){const h=location.hash.slice(1);return sections.has(h)?h:'home'}
+function event(name,params={}){if(allowed&&loaded)window.gtag('event',name,params)}
+function page(){const p=section();if(p===last)return;last=p;event('page_view',{page_location:location.origin+location.pathname+(p==='home'?'':'#'+p),page_title:'VoiceLab — '+p,page_referrer:''})}
+function enable(){allowed=true;window['ga-disable-'+ID]=false;if(!loaded){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.gtag('js',new Date());window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:'',page_title:'VoiceLab'});const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(tag);loaded=true}else window.gtag('consent','update',{analytics_storage:'granted'});last='';page();status.textContent='Статистика разрешена.'}
+function disable(){allowed=false;window['ga-disable-'+ID]=true;if(loaded)window.gtag('consent','update',{analytics_storage:'denied'});for(const c of document.cookie.split(';')){const n=c.split('=')[0].trim();if(n==='_ga'||n.startsWith('_ga_')){document.cookie=n+'=; Max-Age=0; path=/';document.cookie=n+'=; Max-Age=0; path=/; domain='+location.hostname}}status.textContent='Статистика отключена.'}
+function save(v){try{localStorage.setItem(key,v)}catch(e){}}
+yes.onclick=()=>{save('yes');enable()};no.onclick=()=>{save('no');disable()};
+let pref='';try{pref=localStorage.getItem(key)||''}catch(e){}if(pref==='yes')enable();else if(pref==='no')disable();else status.textContent='Статистика не собирается до вашего согласия.';
+const link=document.createElement('a');link.href='#vl-analytics-settings';link.textContent='Настройки статистики';panel.id='vl-analytics-settings';const top=document.querySelector('header');if(top){const wrap=document.createElement('div');wrap.style.cssText='text-align:right;padding:4px 12px';wrap.append(link);top.after(wrap)}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#vl-analytics-settings')page()});
+const actions={practicePlay:'practice_start',vocalScale:'scale_start',startMetro:'metronome_start',voiceStart:'pitch_tool_start',coachRun:'coach_use',kidsNext:'kids_next',kidsReset:'kids_reset',accessReset:'access_reset',methodExpand:'method_expand'};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(actions[b.id])event(actions[b.id]);else if(b.closest('#kidsTiles'))event('kids_game_select');else if(b.closest('#kidsControls'))event('kids_interaction');else if(b.closest('#pianoKeys'))event('piano_use')},true);
+})();
 </script></body></html>
